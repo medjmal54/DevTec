@@ -4,6 +4,10 @@ import com.devtec.gestion_stages.dto.CompteRequest;
 import com.devtec.gestion_stages.dto.CompteResponse;
 import com.devtec.gestion_stages.security.JwtTokenProvider;
 import com.devtec.gestion_stages.service.CompteService;
+import com.devtec.gestion_stages.dto.AuthRequest;
+import com.devtec.gestion_stages.dto.AuthResponse;
+import com.devtec.gestion_stages.security.JwtCookieService;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +16,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.Optional;
 
 @Slf4j
@@ -23,27 +26,38 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final JwtTokenProvider tokenProvider;
     private final CompteService compteService;
+    private final JwtCookieService jwtCookieService;
 
     public AuthController(AuthenticationManager authenticationManager,
                           JwtTokenProvider tokenProvider,
-                          CompteService compteService) {
+                          CompteService compteService,
+                          JwtCookieService jwtCookieService) {
         this.authenticationManager = authenticationManager;
         this.tokenProvider = tokenProvider;
         this.compteService = compteService;
+        this.jwtCookieService = jwtCookieService;
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest request) {
+    public ResponseEntity<AuthResponse> login(@RequestBody AuthRequest request,
+                                               HttpServletResponse response) {
         log.info("Login request for user: {}", request.login());
-        
+
         Authentication authentication = authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(request.login(), request.mdp()));
-        
+
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        
+
         String token = tokenProvider.generateToken(authentication);
-        
+        jwtCookieService.addToken(response, token);
+
         return ResponseEntity.ok(new AuthResponse(token));
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(HttpServletResponse response) {
+        jwtCookieService.clearToken(response);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/register")
@@ -65,7 +79,4 @@ public class AuthController {
         return compte.map(ResponseEntity::ok)
             .orElseGet(() -> ResponseEntity.notFound().build());
     }
-
-    public record AuthRequest(String login, String mdp) {}
-    public record AuthResponse(String token) {}
 }

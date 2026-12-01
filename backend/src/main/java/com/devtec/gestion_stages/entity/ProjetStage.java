@@ -28,7 +28,7 @@ public class ProjetStage {
 
     private LocalDate dateFin;
 
-    @Column(columnDefinition = "NVARCHAR(MAX)")
+    @Column(columnDefinition = "NVARCHAR(190)")
     private String objectifs;
 
     @ManyToOne(fetch = FetchType.LAZY)
