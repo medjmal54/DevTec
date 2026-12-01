@@ -9,4 +9,6 @@ import com.devtec.gestion_stages.entity.ProjetStage;
 public interface ProjetStageRepository extends JpaRepository<ProjetStage, Long> {
 
     List<ProjetStage> findByMentorId(Long mentorId);
+
+    List<ProjetStage> findByMentorCompteLogin(String login);
 }

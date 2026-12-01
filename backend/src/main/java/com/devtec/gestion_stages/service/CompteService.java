@@ -11,7 +11,6 @@ import com.devtec.gestion_stages.repository.AgentRHRepository;
 import com.devtec.gestion_stages.repository.CompteRepository;
 import com.devtec.gestion_stages.repository.MentorRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,16 +24,12 @@ public class CompteService {
     private final CompteRepository compteRepository;
     private final MentorRepository mentorRepository;
     private final AgentRHRepository agentRHRepository;
-    private final ModelMapper modelMapper;
-
     public CompteService(CompteRepository compteRepository,
                           MentorRepository mentorRepository,
-                          AgentRHRepository agentRHRepository,
-                          ModelMapper modelMapper) {
+                          AgentRHRepository agentRHRepository) {
         this.compteRepository = compteRepository;
         this.mentorRepository = mentorRepository;
         this.agentRHRepository = agentRHRepository;
-        this.modelMapper = modelMapper;
     }
 
     public CompteResponse createCompte(CompteRequest request) {
@@ -61,13 +56,13 @@ public class CompteService {
 
         Compte saved = compteRepository.save(compte);
         log.info("Compte created with id: {}", saved.getId());
-        return modelMapper.map(saved, CompteResponse.class);
+        return toResponse(saved);
     }
 
     @Transactional(readOnly = true)
     public Optional<CompteResponse> findByLogin(String login) {
         log.debug("Finding compte by login: {}", login);
-        return compteRepository.findByLogin(login).map(compte -> modelMapper.map(compte, CompteResponse.class));
+        return compteRepository.findByLogin(login).map(this::toResponse);
     }
 
     @Transactional(readOnly = true)
@@ -79,7 +74,21 @@ public class CompteService {
         @Transactional(readOnly = true)
     public Optional<CompteResponse> findById(Long id) {
         log.debug("Finding compte by id: {}", id);
-        return compteRepository.findById(id).map(compte -> modelMapper.map(compte, CompteResponse.class));
+        return compteRepository.findById(id).map(this::toResponse);
+    }
+
+    private CompteResponse toResponse(Compte compte) {
+        Mentor mentor = compte.getMentor();
+        AgentRH agentRH = compte.getAgentRH();
+        String role = mentor != null ? "MENTOR" : agentRH != null ? "AGENT_RH" : null;
+
+        return new CompteResponse(
+            compte.getId(),
+            compte.getLogin(),
+            role,
+            mentor != null ? mentor.getId() : null,
+            agentRH != null ? agentRH.getId() : null
+        );
     }
 
     public void deleteCompte(Long id) {

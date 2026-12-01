@@ -1,4 +1,4 @@
-import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
+﻿import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar.jsx'
 import Footer from './components/Footer/Footer.jsx'
 import AdminNavbar from './components/Navbar/AdminNavbar.jsx'
@@ -9,7 +9,7 @@ import AgentRHDashboard from './pages/AgentRH/AgentRHDashboard.jsx'
 import MentorDashboard from './pages/Mentor/MentorDashboard.jsx'
 import './App.css'
 
-function Layout() {
+function PublicLayout() {
   return (
     <>
       <Navbar />
@@ -19,31 +19,30 @@ function Layout() {
   )
 }
 
-function AdminLayout({ userRole }) {
+function DashboardLayout({ userRole }) {
   return (
-    <>
+    <div className="dashboard-layout">
       <AdminNavbar userRole={userRole} />
       <Outlet />
-    </>
+    </div>
   )
 }
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<LoginPage />} path="/login" />
-        <Route element={<Layout />}>
+        <Route element={<PublicLayout />}>
           <Route element={<LandingPage />} path="/" />
           <Route element={<NotFound />} path="*" />
         </Route>
-        <Route element={<AdminLayout userRole="AGENT_RH" />}>
+        <Route element={<DashboardLayout userRole="AGENT_RH" />}>
           <Route element={<AgentRHDashboard />} path="/agent-rh" />
           <Route element={<AgentRHDashboard />} path="/agent-rh/projets" />
           <Route element={<AgentRHDashboard />} path="/agent-rh/candidatures" />
-          <Route element={<AgentRHDashboard />} path="/agent-rh/stats" />
         </Route>
-        <Route element={<AdminLayout userRole="MENTOR" />}>
+        <Route element={<DashboardLayout userRole="MENTOR" />}>
           <Route element={<MentorDashboard />} path="/mentor" />
           <Route element={<MentorDashboard />} path="/mentor/candidatures" />
           <Route element={<MentorDashboard />} path="/mentor/projets" />
@@ -53,4 +52,3 @@ function App() {
   )
 }
 
-export default App

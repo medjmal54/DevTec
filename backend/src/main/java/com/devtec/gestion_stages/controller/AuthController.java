@@ -51,7 +51,11 @@ public class AuthController {
         String token = tokenProvider.generateToken(authentication);
         jwtCookieService.addToken(response, token);
 
-        return ResponseEntity.ok(new AuthResponse(token));
+        String role = compteService.findByLogin(request.login())
+            .map(CompteResponse::role)
+            .orElse(null);
+
+        return ResponseEntity.ok(new AuthResponse(token, role));
     }
 
     @PostMapping("/logout")

@@ -1,11 +1,11 @@
 /*
 From Uiverse.io by shadyeljokers - https://uiverse.io/shadyeljokers/ugly-horse-50
-MIT License, Copyright (c) shadyeljokers (شدشد)
+MIT License, Copyright (c) shadyeljokers 
 */
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { projects, levels, skills } from '../LandingPage/projects.js'
+import { projects, levels, skills } from '../../data/projects.js'
 import './LoginPage.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
@@ -35,6 +35,7 @@ function LoginPage() {
       const data = await response.json()
       localStorage.setItem('token', data.token || 'demo-token')
       localStorage.setItem('userRole', data.role || 'AGENT_RH')
+      localStorage.setItem('userName', email)
       
       if (data.role === 'MENTOR') {
         navigate('/mentor')
@@ -42,7 +43,7 @@ function LoginPage() {
         navigate('/agent-rh')
       }
     } catch {
-      setError('Connexion impossible. Vérifiez vos identifiants.')
+      setError('Connexion impossible. VÃ©rifiez vos identifiants.')
     }
   }
 
@@ -93,7 +94,7 @@ function LoginPage() {
         <div className="login-page__form-wrapper">
           <form className="login-page__form" onSubmit={handleSubmit}>
             <h2 className="login-page__title">Connexion</h2>
-            <p className="login-page__subtitle">Accédez à votre espace de candidature</p>
+            <p className="login-page__subtitle">AccÃ©dez Ã  votre espace de candidature</p>
 
             <div className="login-page__input-group">
               <input
@@ -140,7 +141,7 @@ function LoginPage() {
           </form>
 
           <div className="login-page__demo">
-            <p className="login-page__demo-title">Connexion démonstration</p>
+            <p className="login-page__demo-title">Connexion dÃ©monstration</p>
             <div className="login-page__demo-buttons">
               <button 
                 className="login-page__demo-btn"
@@ -169,3 +170,4 @@ function LoginPage() {
 }
 
 export default LoginPage
+

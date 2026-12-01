@@ -1,0 +1,38 @@
+.dashboard-stat {
+  background: #fff;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 18px;
+  min-height: 142px;
+  padding: 20px 22px;
+}
+
+.dashboard-stat--highlight {
+  background: var(--dashboard-green);
+  border-color: var(--dashboard-green);
+  color: #fff;
+}
+
+.dashboard-stat__label {
+  color: #52635b;
+  font-size: 13px;
+  font-weight: 550;
+  margin: 0 0 14px;
+}
+
+.dashboard-stat--highlight .dashboard-stat__label,
+.dashboard-stat--highlight .dashboard-stat__detail {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.dashboard-stat__value {
+  color: var(--dashboard-ink);
+  display: block;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.dashboard-stat--highlight .dashboard-stat__value {
+  color: #fff;
+}

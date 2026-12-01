@@ -1,4 +1,4 @@
-export const currentYear = 2026
+﻿export const currentYear = 2026
 
 export const levels = [
   { id: 1, name: 'Licence 3' },

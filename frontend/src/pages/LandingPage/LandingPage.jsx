@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import SearchBar from '../../components/SearchBar/SearchBar.jsx'
-import { currentYear, levels, projects, skills } from './projects.js'
+import { currentYear, levels, projects, skills } from '../../data/projects.js'
 import './LandingPage.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
@@ -12,12 +12,12 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=85',
   },
   {
-    name: 'Outils RH & données',
+    name: 'Outils RH & donnÃ©es',
     projectIds: [2],
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85',
   },
   {
-    name: 'Data & ingénierie',
+    name: 'Data & ingÃ©nierie',
     projectIds: [3],
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=85',
   },
@@ -80,8 +80,8 @@ function LandingPage() {
         body: JSON.stringify(payload),
       })
       setFeedback(response.ok
-        ? 'Votre candidature a bien été envoyée.'
-        : 'Vous devez être connecté pour postuler.')
+        ? 'Votre candidature a bien Ã©tÃ© envoyÃ©e.'
+        : 'Vous devez Ãªtre connectÃ© pour postuler.')
     } catch {
       setFeedback('Le serveur est indisponible pour le moment.')
     }
@@ -95,30 +95,30 @@ function LandingPage() {
             Faites le premier pas vers <span>votre avenir.</span>
           </h1>
           <p className="landing-hero__text">
-            Des projets concrets, des mentors à vos côtés et une expérience pour
-            faire décoller vos idées. Trouvez le stage qui vous ressemble chez DevTec.
+            Des projets concrets, des mentors Ã  vos cÃ´tÃ©s et une expÃ©rience pour
+            faire dÃ©coller vos idÃ©es. Trouvez le stage qui vous ressemble chez DevTec.
           </p>
           <div className="landing-hero__search">
             <SearchBar
-              placeholder="Un projet, une compétence..."
+              placeholder="Un projet, une compÃ©tence..."
               onSearch={setQuery}
             />
             <a className="landing-hero__cta" href="#projets">
-              Explorer les stages <span aria-hidden="true">→</span>
+              Explorer les stages <span aria-hidden="true">â†’</span>
             </a>   
           </div>
           <div className="landing-hero__proof">
             <div className="landing-hero__avatars" aria-hidden="true">
               <span>+</span><span>+</span><span>+</span>
             </div>
-            <p><strong>{projects.length} projets</strong> pour donner vie à vos idées</p>
+            <p><strong>{projects.length} projets</strong> pour donner vie Ã  vos idÃ©es</p>
           </div>
         </div>
       </section>
 
       <section className="landing-categories" id="domaines">
         <div className="landing-section-heading">
-          <p className="landing-section-heading__eyebrow">Là où vos idées prennent forme</p>
+          <p className="landing-section-heading__eyebrow">LÃ  oÃ¹ vos idÃ©es prennent forme</p>
           <h2>Explorez nos domaines</h2>
           <p>Choisissez votre terrain de jeu et trouvez le projet qui vous correspond.</p>
         </div>
@@ -137,7 +137,7 @@ function LandingPage() {
               <img alt="" className="landing-category-card__image" loading="lazy" src={category.image} />
               <span className="landing-category-card__number">0{index + 1}</span>
               <span className="landing-category-card__title">{category.name}</span>
-              <span aria-hidden="true" className="landing-category-card__arrow">→</span>
+              <span aria-hidden="true" className="landing-category-card__arrow">â†’</span>
             </button>
           ))}
         </div>
@@ -149,7 +149,7 @@ function LandingPage() {
           }}
           type="button"
         >
-          Voir tous les projets <span aria-hidden="true">→</span>
+          Voir tous les projets <span aria-hidden="true">â†’</span>
         </button>
       </section>
 
@@ -157,7 +157,7 @@ function LandingPage() {
         <div className="landing-section-heading">
           <p className="landing-section-heading__eyebrow">Promotion {currentYear}</p>
           <h2>Des projets qui comptent</h2>
-          <p>Des missions réelles pour apprendre, créer et faire la différence.</p>
+          <p>Des missions rÃ©elles pour apprendre, crÃ©er et faire la diffÃ©rence.</p>
         </div>
 
         <div className="landing-project-grid row g-4">
@@ -174,14 +174,14 @@ function LandingPage() {
                     ))}
                   </ul>
                   <p className="landing-project-card__meta">
-                    Mentor : {project.mentor} · {project.duration}
+                    Mentor : {project.mentor} Â· {project.duration}
                   </p>
                   <button
                     className="landing-project-card__button"
                     onClick={() => setSelected(project)}
                     type="button"
                   >
-                    Découvrir le projet <span aria-hidden="true">→</span>
+                    DÃ©couvrir le projet <span aria-hidden="true">â†’</span>
                   </button>
                 </article>
               </div>
@@ -191,7 +191,7 @@ function LandingPage() {
 
         {visibleProjects.length === 0 && (
           <p className="landing-projects__empty">
-            Aucun projet ne correspond à votre recherche.{' '}
+            Aucun projet ne correspond Ã  votre recherche.{' '}
             <button
               onClick={() => {
                 setActiveCategory(null)
@@ -208,32 +208,32 @@ function LandingPage() {
       <section className="landing-process" id="candidatures">
         <div className="landing-section-heading">
           <p className="landing-section-heading__eyebrow">Simple comme bonjour</p>
-          <h2>Votre aventure en 3 étapes</h2>
-          <p>Tout ce qu’il faut pour passer de l’envie à l’expérience.</p>
+          <h2>Votre aventure en 3 Ã©tapes</h2>
+          <p>Tout ce quâ€™il faut pour passer de lâ€™envie Ã  lâ€™expÃ©rience.</p>
         </div>
         <div className="landing-process__steps row g-4">
           <div className="col-12 col-md-4">
             <div className="landing-process__step h-100">
-              <span aria-hidden="true" className="landing-process__icon">⌕</span>
-              <strong>ÉTAPE 01</strong>
+              <span aria-hidden="true" className="landing-process__icon">âŒ•</span>
+              <strong>Ã‰TAPE 01</strong>
               <h3>Choisir un projet</h3>
-              <p>Parcourez les missions et trouvez celle qui fait écho à vos ambitions.</p>
+              <p>Parcourez les missions et trouvez celle qui fait Ã©cho Ã  vos ambitions.</p>
             </div>
           </div>
           <div className="col-12 col-md-4">
             <div className="landing-process__step h-100">
-              <span aria-hidden="true" className="landing-process__icon">→</span>
-              <strong>ÉTAPE 02</strong>
-              <h3>Présentez votre profil</h3>
-              <p>Partagez vos compétences et votre motivation en quelques instants.</p>
+              <span aria-hidden="true" className="landing-process__icon">â†’</span>
+              <strong>Ã‰TAPE 02</strong>
+              <h3>PrÃ©sentez votre profil</h3>
+              <p>Partagez vos compÃ©tences et votre motivation en quelques instants.</p>
             </div>
           </div>
           <div className="col-12 col-md-4">
             <div className="landing-process__step h-100">
-              <span aria-hidden="true" className="landing-process__icon">✳</span>
-              <strong>ÉTAPE 03</strong>
-              <h3>Donnez vie à vos idées</h3>
-              <p>Échangez avec votre mentor et commencez une expérience qui compte.</p>
+              <span aria-hidden="true" className="landing-process__icon">âœ³</span>
+              <strong>Ã‰TAPE 03</strong>
+              <h3>Donnez vie Ã  vos idÃ©es</h3>
+              <p>Ã‰changez avec votre mentor et commencez une expÃ©rience qui compte.</p>
             </div>
           </div>
         </div>
@@ -241,11 +241,11 @@ function LandingPage() {
 
       <section className="landing-contact" id="contact">
         <div className="landing-contact__content">
-          <p className="landing-section-heading__eyebrow">À vous de jouer</p>
-          <h2>Prêt à faire le premier pas ?</h2>
-          <p>Votre prochain grand projet commence peut-être par une simple candidature.</p>
+          <p className="landing-section-heading__eyebrow">Ã€ vous de jouer</p>
+          <h2>PrÃªt Ã  faire le premier pas ?</h2>
+          <p>Votre prochain grand projet commence peut-Ãªtre par une simple candidature.</p>
           <a className="landing-contact__button" href="#projets">
-            Trouver mon stage <span aria-hidden="true">→</span>
+            Trouver mon stage <span aria-hidden="true">â†’</span>
           </a>
         </div>
         <div aria-hidden="true" className="landing-contact__decoration">
@@ -268,9 +268,9 @@ function LandingPage() {
               onClick={closeModals}
               type="button"
             >
-              ×
+              Ã—
             </button>
-            <p className="landing-modal__eyebrow">{selected.period} · {selected.duration}</p>
+            <p className="landing-modal__eyebrow">{selected.period} Â· {selected.duration}</p>
             <h2 id="landing-project-title">{selected.title}</h2>
             <p className="landing-modal__description">{selected.description}</p>
 
@@ -279,18 +279,18 @@ function LandingPage() {
               {selected.objectives.map((objective) => <li key={objective}>{objective}</li>)}
             </ul>
 
-            <h3>Missions prévues</h3>
+            <h3>Missions prÃ©vues</h3>
             <ul>
               {selected.tasks.map((task) => <li key={task}>{task}</li>)}
             </ul>
 
-            <h3>Profil recherché</h3>
+            <h3>Profil recherchÃ©</h3>
             <div className="landing-modal__profile">
               <div className="landing-modal__profile-item">
                 <strong>Niveaux :</strong> {namesFor(levels, selected.levelIds).join(', ')}
               </div>
               <div className="landing-modal__profile-item">
-                <strong>Compétences :</strong> {namesFor(skills, selected.skillIds).join(', ')}
+                <strong>CompÃ©tences :</strong> {namesFor(skills, selected.skillIds).join(', ')}
               </div>
               <div className="landing-modal__profile-item">
                 <strong>Mentor :</strong> {selected.mentor}
@@ -305,7 +305,7 @@ function LandingPage() {
               }}
               type="button"
             >
-              Postuler à ce projet
+              Postuler Ã  ce projet
             </button>
           </div>
         </div>
@@ -326,14 +326,14 @@ function LandingPage() {
               onClick={closeModals}
               type="button"
             >
-              ×
+              Ã—
             </button>
-            <p className="landing-modal__eyebrow">Candidature · {applying.title}</p>
-            <h2 id="landing-application-title">Postuler à ce projet</h2>
+            <p className="landing-modal__eyebrow">Candidature Â· {applying.title}</p>
+            <h2 id="landing-application-title">Postuler Ã  ce projet</h2>
 
             <form className="landing-application-form" onSubmit={submitApplication}>
               <label>
-                Nom et prénom
+                Nom et prÃ©nom
                 <input name="nomCandidat" required type="text" />
               </label>
               <label>
@@ -341,7 +341,7 @@ function LandingPage() {
                 <input name="email" required type="email" />
               </label>
               <label>
-                Niveau d’études
+                Niveau dâ€™Ã©tudes
                 <select defaultValue="" name="niveauEtudesId" required>
                   <option disabled value="">Choisissez votre niveau</option>
                   {levels.map((level) => (
@@ -350,7 +350,7 @@ function LandingPage() {
                 </select>
               </label>
               <fieldset>
-                <legend>Compétences</legend>
+                <legend>CompÃ©tences</legend>
                 {skills.map((skill) => (
                   <label key={skill.id}>
                     <input name="competenceIds" type="checkbox" value={skill.id} />
@@ -372,3 +372,4 @@ function LandingPage() {
 }
 
 export default LandingPage
+

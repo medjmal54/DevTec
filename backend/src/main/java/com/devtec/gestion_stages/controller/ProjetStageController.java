@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import org.springframework.security.core.Authentication;
 
 @RestController
 @RequestMapping("/api/projets-stage")
@@ -42,6 +43,12 @@ public class ProjetStageController {
     @GetMapping("/mentor/{mentorId}")
     public ResponseEntity<List<ProjetStageResponse>> findByMentorId(@PathVariable Long mentorId) {
         List<ProjetStageResponse> projets = projetStageService.findByMentorId(mentorId);
+        return ResponseEntity.ok(projets);
+    }
+
+    @GetMapping("/mentor")
+    public ResponseEntity<List<ProjetStageResponse>> findForCurrentMentor(Authentication authentication) {
+        List<ProjetStageResponse> projets = projetStageService.findByMentorLogin(authentication.getName());
         return ResponseEntity.ok(projets);
     }
 

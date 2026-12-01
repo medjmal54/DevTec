@@ -5,5 +5,7 @@ import java.time.LocalDate;
 public record CompteResponse(
     Long id,
     String login,
-    String role
+    String role,
+    Long mentorId,
+    Long agentRhId
 ) {}

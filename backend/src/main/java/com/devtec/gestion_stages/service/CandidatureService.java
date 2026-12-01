@@ -99,6 +99,14 @@ public class CandidatureService {
     }
 
     @Transactional(readOnly = true)
+    public List<CandidatureResponse> findByMentorLogin(String login) {
+        log.debug("Finding Candidatures for mentor login: {}", login);
+        return candidatureRepository.findByProjetStageMentorCompteLogin(login).stream()
+            .map(candidature -> modelMapper.map(candidature, CandidatureResponse.class))
+            .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
     public List<CandidatureResponse> findByNiveauEtudesId(Long niveauEtudesId) {
         log.debug("Finding Candidatures by niveauEtudesId: {}", niveauEtudesId);
         return candidatureRepository.findByNiveauEtudesId(niveauEtudesId).stream()
