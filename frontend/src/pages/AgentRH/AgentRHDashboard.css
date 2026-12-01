@@ -1,0 +1,186 @@
+.agent-dashboard {
+  background: #f6f9f8;
+  color: #193c43;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100svh;
+}
+
+.agent-dashboard__header {
+  align-items: center;
+  background: #173c47;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px max(6vw, 24px);
+}
+
+.agent-dashboard__header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.agent-dashboard__user {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.agent-dashboard__username {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.agent-dashboard__logout {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 16px;
+  transition: background 0.2s;
+}
+
+.agent-dashboard__logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.agent-dashboard__nav {
+  background: #fff;
+  border-bottom: 1px solid #e3ebe9;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 16px max(6vw, 24px);
+}
+
+.agent-dashboard__nav-btn {
+  background: transparent;
+  border: 1px solid #e3ebe9;
+  border-radius: 10px;
+  color: #64777f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  transition: all 0.2s;
+}
+
+.agent-dashboard__nav-btn:hover {
+  background: #eaf5f2;
+  color: #299f8d;
+}
+
+.agent-dashboard__nav-btn.is-active {
+  background: #299f8d;
+  border-color: #299f8d;
+  color: #fff;
+}
+
+.agent-dashboard__content {
+  flex: 1;
+  padding: 24px max(6vw, 24px);
+}
+
+.agent-dashboard__section h2 {
+  color: #193c43;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.agent-dashboard__projects,
+.agent-dashboard__candidatures {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.agent-dashboard__project-card,
+.agent-dashboard__candidature-card {
+  background: #fff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  padding: 20px;
+  transition: box-shadow 0.2s;
+}
+
+.agent-dashboard__project-card:hover,
+.agent-dashboard__candidature-card:hover {
+  box-shadow: 0 8px 24px rgba(24, 58, 64, 0.08);
+}
+
+.agent-dashboard__project-card h3,
+.agent-dashboard__candidature-card h3 {
+  color: #193c43;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.agent-dashboard__project-card p,
+.agent-dashboard__candidature-card p {
+  color: #64777f;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.agent-dashboard__status {
+  background: #eaf5f2;
+  border-radius: 999px;
+  color: #277e72;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.agent-dashboard__stats {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.agent-dashboard__stat-card {
+  background: #fff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.agent-dashboard__stat-card h3 {
+  color: #299f8d;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.agent-dashboard__stat-card p {
+  color: #64777f;
+  font-size: 14px;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .agent-dashboard__header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .agent-dashboard__nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .agent-dashboard__nav-btn {
+    flex: 1 1 140px;
+  }
+}
