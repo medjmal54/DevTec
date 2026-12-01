@@ -1,4 +1,3 @@
-
 package com.devtec.gestion_stages.entity;
 
 import jakarta.persistence.*;
