@@ -1,0 +1,227 @@
+/*
+From Uiverse.io by shadyeljokers - https://uiverse.io/shadyeljokers/ugly-horse-50
+MIT License, Copyright (c) shadyeljokers (شدشد)
+*/
+
+.login-page {
+  align-items: center;
+  background: linear-gradient(135deg, #173c47 0%, #1f4e5a 100%);
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 48px 20px;
+  position: relative;
+}
+
+.login-page__background {
+  background:
+    radial-gradient(ellipse 55% 45% at 20% 30%, rgba(41, 159, 141, 0.12), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 80% 35%, rgba(29, 78, 216, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 95%, rgba(23, 112, 102, 0.06), transparent 70%);
+  bottom: 0;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: -1;
+}
+
+.login-page__container {
+  align-items: center;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 420px;
+  padding: 48px 36px;
+  width: 100%;
+}
+
+.login-page__brand {
+  align-items: center;
+  display: flex;
+  margin-bottom: 24px;
+  text-decoration: none;
+}
+
+.login-page__brand img {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+
+.login-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.login-page__title {
+  color: #193c43;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0;
+  text-align: center;
+}
+
+.login-page__subtitle {
+  color: #64777f;
+  font-size: 15px;
+  margin: 0;
+  text-align: center;
+}
+
+.login-page__input-group {
+  position: relative;
+}
+
+.login-page__input-group input {
+  background: #fff;
+  border: 1px solid #e3ebe9;
+  border-radius: 10px;
+  color: #193c43;
+  font: inherit;
+  font-size: 15px;
+  padding: 14px 16px;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.login-page__input-group input:focus {
+  border-color: #299f8d;
+  outline: 3px solid rgba(41, 159, 141, 0.24);
+  outline-offset: 2px;
+}
+
+.login-page__input-group input::placeholder {
+  color: #879699;
+}
+
+.login-page__input-group label {
+  background: #fff;
+  bottom: 0;
+  color: #64777f;
+  cursor: text;
+  font-size: 14px;
+  left: 16px;
+  position: absolute;
+  transition: all 0.2s;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.login-page__input-group input:focus ~ label,
+.login-page__input-group input:not(:placeholder-shown) ~ label {
+  color: #299f8d;
+  font-size: 12px;
+  left: 12px;
+  padding: 0 4px;
+  top: -10px;
+  background: #fff;
+}
+
+.login-page__error {
+  color: #c53030;
+  font-size: 13px;
+  margin: 0;
+  text-align: center;
+}
+
+.login-page__actions {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-page__forgot {
+  color: #64777f;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.login-page__forgot:hover {
+  color: #299f8d;
+  text-decoration: underline;
+}
+
+.login-page__demo {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e3ebe9;
+  text-align: center;
+}
+
+.login-page__demo-title {
+  color: #64777f;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.login-page__demo-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.login-page__demo-btn {
+  background: transparent;
+  border: 1px solid #299f8d;
+  border-radius: 8px;
+  color: #299f8d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  transition: all 0.2s;
+}
+
+.login-page__demo-btn:hover {
+  background: #299f8d;
+  color: #fff;
+}
+
+.login-page__submit {
+  background: #299f8d;
+  border: 1px solid #299f8d;
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 14px 20px;
+  transition: background 0.2s, transform 0.2s;
+  width: 100%;
+}
+
+.login-page__submit:hover {
+  background: #218778;
+  transform: translateY(-1px);
+}
+
+.login-page__submit:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .login-page__container {
+    padding: 36px 24px;
+  }
+
+  .login-page__title {
+    font-size: 24px;
+  }
+}

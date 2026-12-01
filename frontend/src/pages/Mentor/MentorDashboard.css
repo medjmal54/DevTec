@@ -1,0 +1,256 @@
+.mentor-dashboard {
+  background: #f6f9f8;
+  color: #193c43;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100svh;
+}
+
+.mentor-dashboard__header {
+  align-items: center;
+  background: #173c47;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px max(6vw, 24px);
+}
+
+.mentor-dashboard__header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.mentor-dashboard__user {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.mentor-dashboard__username {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.mentor-dashboard__logout {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 16px;
+  transition: background 0.2s;
+}
+
+.mentor-dashboard__logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mentor-dashboard__nav {
+  background: #fff;
+  border-bottom: 1px solid #e3ebe9;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  padding: 16px max(6vw, 24px);
+}
+
+.mentor-dashboard__nav-btn {
+  background: transparent;
+  border: 1px solid #e3ebe9;
+  border-radius: 10px;
+  color: #64777f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  transition: all 0.2s;
+}
+
+.mentor-dashboard__nav-btn:hover {
+  background: #eaf5f2;
+  color: #299f8d;
+}
+
+.mentor-dashboard__nav-btn.is-active {
+  background: #299f8d;
+  border-color: #299f8d;
+  color: #fff;
+}
+
+.mentor-dashboard__content {
+  flex: 1;
+  padding: 24px max(6vw, 24px);
+}
+
+.mentor-dashboard__section h2 {
+  color: #193c43;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.mentor-dashboard__stats {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.mentor-dashboard__stat-card {
+  background: #fff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.mentor-dashboard__stat-card h3 {
+  color: #299f8d;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.mentor-dashboard__stat-card p {
+  color: #64777f;
+  font-size: 14px;
+  margin: 0;
+}
+
+.mentor-dashboard__candidatures {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mentor-dashboard__candidature-card {
+  background: #fff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+}
+
+.mentor-dashboard__candidature-info {
+  flex: 1;
+}
+
+.mentor-dashboard__candidature-info h3 {
+  color: #193c43;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.mentor-dashboard__candidature-info p {
+  color: #64777f;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+
+.mentor-dashboard__candidature-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.mentor-dashboard__action-btn {
+  background: transparent;
+  border: 1px solid #e3ebe9;
+  border-radius: 8px;
+  color: #64777f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 14px;
+  transition: all 0.2s;
+}
+
+.mentor-dashboard__action-btn:hover {
+  border-color: #299f8d;
+}
+
+.mentor-dashboard__action-btn--accept {
+  background: #299f8d;
+  border-color: #299f8d;
+  color: #fff;
+}
+
+.mentor-dashboard__action-btn--accept:hover {
+  background: #218778;
+}
+
+.mentor-dashboard__action-btn--reject {
+  color: #c53030;
+}
+
+.mentor-dashboard__action-btn--reject:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+
+.mentor-dashboard__projects {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.mentor-dashboard__project-card {
+  background: #fff;
+  border: 1px solid #e3ebe9;
+  border-radius: 12px;
+  padding: 20px;
+  transition: box-shadow 0.2s;
+}
+
+.mentor-dashboard__project-card:hover {
+  box-shadow: 0 8px 24px rgba(24, 58, 64, 0.08);
+}
+
+.mentor-dashboard__project-card h3 {
+  color: #193c43;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.mentor-dashboard__project-card p {
+  color: #64777f;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.mentor-dashboard__project-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #7a898b;
+}
+
+@media (max-width: 760px) {
+  .mentor-dashboard__header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .mentor-dashboard__nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .mentor-dashboard__nav-btn {
+    flex: 1 1 140px;
+  }
+
+  .mentor-dashboard__candidature-card {
+    flex-direction: column;
+  }
+}

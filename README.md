@@ -1,6 +1,6 @@
 # Gestion des stages — DevTec
 
-Documentation of the internship management platform for **DevTec** (Sfax): a Spring Boot REST backend, its domain model, its UML diagrams, and the architecture that connects them.
+Documentation of the internship management platform for **DevTec** : a Spring Boot REST backend and the architecture that connects them.
 
 ---
 
