@@ -109,6 +109,14 @@ public class ProjetStageService {
             .collect(Collectors.toList());
     }
 
+    @Transactional(readOnly = true)
+    public List<ProjetStageResponse> findByMentorLogin(String login) {
+        log.debug("Finding Projet Stages for mentor login: {}", login);
+        return projetStageRepository.findByMentorCompteLogin(login).stream()
+            .map(projetStage -> modelMapper.map(projetStage, ProjetStageResponse.class))
+            .collect(Collectors.toList());
+    }
+
     public ProjetStageResponse updateProjetStage(Long id, ProjetStageRequest request) {
         log.info("Updating Projet Stage with id: {}", id);
         ProjetStage projetStage = projetStageRepository.findById(id)

@@ -16,4 +16,6 @@ public interface CandidatureRepository extends JpaRepository<Candidature, Long> 
     List<Candidature> findByNiveauEtudesId(Long niveauEtudesId);
 
     List<Candidature> findByEmail(String email);
+
+    List<Candidature> findByProjetStageMentorCompteLogin(String login);
 }
