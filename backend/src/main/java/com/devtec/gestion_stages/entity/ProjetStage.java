@@ -5,8 +5,10 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
+import com.devtec.gestion_stages.entity.enums.StatutProjet;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,8 +30,21 @@ public class ProjetStage {
 
     private LocalDate dateFin;
 
+    @Transient
+    private LocalDate dateLimiteCandidature;
+
+    @Transient
+    private boolean candidaturesOuvertes = true;
+
+    @Transient
+    private LocalDateTime clotureLe;
+
     @Column(columnDefinition = "NVARCHAR(190)")
     private String objectifs;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private StatutProjet statut = StatutProjet.EnAttente;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "mentor_id", nullable = false)

@@ -2,13 +2,16 @@ package com.devtec.gestion_stages.service;
 
 import com.devtec.gestion_stages.dto.CompetenceRequest;
 import com.devtec.gestion_stages.dto.CompetenceResponse;
+import com.devtec.gestion_stages.dto.PaginationResponse;
 import com.devtec.gestion_stages.entity.Competence;
 import com.devtec.gestion_stages.exception.ResourceNotFoundException;
 import com.devtec.gestion_stages.repository.CompetenceRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,11 +23,9 @@ import java.util.stream.Collectors;
 public class CompetenceService {
 
     private final CompetenceRepository competenceRepository;
-    private final ModelMapper modelMapper;
 
-    public CompetenceService(CompetenceRepository competenceRepository, ModelMapper modelMapper) {
+    public CompetenceService(CompetenceRepository competenceRepository) {
         this.competenceRepository = competenceRepository;
-        this.modelMapper = modelMapper;
     }
 
     public CompetenceResponse createCompetence(CompetenceRequest request) {
@@ -33,28 +34,41 @@ public class CompetenceService {
         competence.setLibelle(request.libelle());
         Competence saved = competenceRepository.save(competence);
         log.info("Competence created with id: {}", saved.getId());
-        return modelMapper.map(saved, CompetenceResponse.class);
+        return toResponse(saved);
     }
 
     @Transactional(readOnly = true)
     public List<CompetenceResponse> findAll() {
         log.debug("Finding all Competences");
         return competenceRepository.findAll().stream()
-            .map(competence -> modelMapper.map(competence, CompetenceResponse.class))
+            .map(this::toResponse)
             .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public PaginationResponse<CompetenceResponse> findPage(int page, String search) {
+        Page<Competence> competences = competenceRepository.findByLibelleContainingIgnoreCase(
+            search.trim(), PageRequest.of(page, 5, Sort.by(Sort.Direction.ASC, "id")));
+        return new PaginationResponse<>(
+            competences.getContent().stream().map(this::toResponse).toList(),
+            competences.getTotalElements(),
+            competences.getTotalPages(),
+            competences.getNumber(),
+            competences.getSize()
+        );
     }
 
     @Transactional(readOnly = true)
     public Optional<CompetenceResponse> findById(Long id) {
         log.debug("Finding Competence by id: {}", id);
-        return competenceRepository.findById(id).map(competence -> modelMapper.map(competence, CompetenceResponse.class));
+        return competenceRepository.findById(id).map(this::toResponse);
     }
 
     @Transactional(readOnly = true)
     public List<CompetenceResponse> findByLibelle(String libelle) {
         log.debug("Finding Competences by libelle: {}", libelle);
         return competenceRepository.findByLibelle(libelle).stream()
-            .map(competence -> modelMapper.map(competence, CompetenceResponse.class))
+            .map(this::toResponse)
             .collect(Collectors.toList());
     }
 
@@ -65,7 +79,11 @@ public class CompetenceService {
         competence.setLibelle(request.libelle());
         Competence saved = competenceRepository.save(competence);
         log.info("Competence updated with id: {}", saved.getId());
-        return modelMapper.map(saved, CompetenceResponse.class);
+        return toResponse(saved);
+    }
+
+    private CompetenceResponse toResponse(Competence competence) {
+        return new CompetenceResponse(competence.getId(), competence.getLibelle());
     }
 
     public void deleteCompetence(Long id) {

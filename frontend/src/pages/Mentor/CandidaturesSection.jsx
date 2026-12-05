@@ -1,2 +1,5 @@
-﻿import CandidaturesSection from '../AgentRH/CandidaturesSection.jsx'
-export default CandidaturesSection
+import CandidaturesSectionBase from '../AgentRH/CandidaturesSection.jsx'
+
+export default function CandidaturesSection(props) {
+  return <CandidaturesSectionBase {...props} editable={false} />
+}

@@ -6,7 +6,6 @@ import com.devtec.gestion_stages.entity.AgentRH;
 import com.devtec.gestion_stages.exception.ResourceNotFoundException;
 import com.devtec.gestion_stages.repository.AgentRHRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,11 +19,9 @@ import java.util.stream.Collectors;
 public class AgentRHService {
 
     private final AgentRHRepository agentRHRepository;
-    private final ModelMapper modelMapper;
 
-    public AgentRHService(AgentRHRepository agentRHRepository, ModelMapper modelMapper) {
+    public AgentRHService(AgentRHRepository agentRHRepository) {
         this.agentRHRepository = agentRHRepository;
-        this.modelMapper = modelMapper;
     }
 
     public AgentRHResponse createAgentRH(AgentRHRequest request) {
@@ -33,21 +30,21 @@ public class AgentRHService {
         agentRH.setNom(request.nom());
         AgentRH saved = agentRHRepository.save(agentRH);
         log.info("Agent RH created with id: {}", saved.getId());
-        return modelMapper.map(saved, AgentRHResponse.class);
+        return toResponse(saved);
     }
 
     @Transactional(readOnly = true)
     public List<AgentRHResponse> findAll() {
         log.debug("Finding all Agent RH");
         return agentRHRepository.findAll().stream()
-            .map(agentRH -> modelMapper.map(agentRH, AgentRHResponse.class))
+            .map(this::toResponse)
             .collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public Optional<AgentRHResponse> findById(Long id) {
         log.debug("Finding Agent RH by id: {}", id);
-        return agentRHRepository.findById(id).map(agentRH -> modelMapper.map(agentRH, AgentRHResponse.class));
+        return agentRHRepository.findById(id).map(this::toResponse);
     }
 
     public AgentRHResponse updateAgentRH(Long id, AgentRHRequest request) {
@@ -57,7 +54,11 @@ public class AgentRHService {
         agentRH.setNom(request.nom());
         AgentRH saved = agentRHRepository.save(agentRH);
         log.info("Agent RH updated with id: {}", saved.getId());
-        return modelMapper.map(saved, AgentRHResponse.class);
+        return toResponse(saved);
+    }
+
+    private AgentRHResponse toResponse(AgentRH agentRH) {
+        return new AgentRHResponse(agentRH.getId(), agentRH.getNom());
     }
 
     public void deleteAgentRH(Long id) {

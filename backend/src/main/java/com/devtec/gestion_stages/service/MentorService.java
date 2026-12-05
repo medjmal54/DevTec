@@ -1,14 +1,17 @@
-package com.devtec.gestion_stages.service;
+ package com.devtec.gestion_stages.service;
 
 import com.devtec.gestion_stages.dto.MentorRequest;
 import com.devtec.gestion_stages.dto.MentorResponse;
+import com.devtec.gestion_stages.dto.PaginationResponse;
 import com.devtec.gestion_stages.entity.Mentor;
 import com.devtec.gestion_stages.exception.ResourceNotFoundException;
 import com.devtec.gestion_stages.repository.MentorRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,11 +23,9 @@ import java.util.stream.Collectors;
 public class MentorService {
 
     private final MentorRepository mentorRepository;
-    private final ModelMapper modelMapper;
 
-    public MentorService(MentorRepository mentorRepository, ModelMapper modelMapper) {
+    public MentorService(MentorRepository mentorRepository) {
         this.mentorRepository = mentorRepository;
-        this.modelMapper = modelMapper;
     }
 
     public MentorResponse createMentor(MentorRequest request) {
@@ -34,21 +35,35 @@ public class MentorService {
         mentor.setSpecialite(request.specialite());
         Mentor saved = mentorRepository.save(mentor);
         log.info("Mentor created with id: {}", saved.getId());
-        return modelMapper.map(saved, MentorResponse.class);
+        return toResponse(saved);
     }
 
     @Transactional(readOnly = true)
     public List<MentorResponse> findAll() {
         log.debug("Finding all mentors");
         return mentorRepository.findAll().stream()
-            .map(mentor -> modelMapper.map(mentor, MentorResponse.class))
+            .map(this::toResponse)
             .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public PaginationResponse<MentorResponse> findPage(int page, String search) {
+        String query = search.trim();
+        Page<Mentor> mentors = mentorRepository.findByNomContainingIgnoreCaseOrSpecialiteContainingIgnoreCase(
+            query, query, PageRequest.of(page, 5, Sort.by(Sort.Direction.ASC, "id")));
+        return new PaginationResponse<>(
+            mentors.getContent().stream().map(this::toResponse).toList(),
+            mentors.getTotalElements(),
+            mentors.getTotalPages(),
+            mentors.getNumber(),
+            mentors.getSize()
+        );
     }
 
     @Transactional(readOnly = true)
     public Optional<MentorResponse> findById(Long id) {
         log.debug("Finding mentor by id: {}", id);
-        return mentorRepository.findById(id).map(mentor -> modelMapper.map(mentor, MentorResponse.class));
+        return mentorRepository.findById(id).map(this::toResponse);
     }
 
     public MentorResponse updateMentor(Long id, MentorRequest request) {
@@ -59,7 +74,11 @@ public class MentorService {
         mentor.setSpecialite(request.specialite());
         Mentor saved = mentorRepository.save(mentor);
         log.info("Mentor updated with id: {}", saved.getId());
-        return modelMapper.map(saved, MentorResponse.class);
+        return toResponse(saved);
+    }
+
+    private MentorResponse toResponse(Mentor mentor) {
+        return new MentorResponse(mentor.getId(), mentor.getNom(), mentor.getSpecialite());
     }
 
     public void deleteMentor(Long id) {

@@ -6,7 +6,6 @@ const links = [
   { label: 'Domaines', href: '/#domaines' },
   { label: 'Nos stages', href: '/#projets' },
   { label: 'Comment ça marche', href: '/#candidatures' },
-  { label: 'Contact', href: '/#contact' },
 ]
 
 function Navbar() {

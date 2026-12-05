@@ -1,6 +1,6 @@
 ﻿import StatCard from '../../components/StatCard/StatCard.jsx'
 
-const STATUSES = ['En attente', 'Acceptée', 'Refusée']
+const STATUSES = ['Acceptée', 'Refusée']
 
 export default function DashboardOverview({ isMentor, projects, applications, stats, monthly, maxMonthly }) {
   return (
@@ -43,7 +43,7 @@ export default function DashboardOverview({ isMentor, projects, applications, st
           <div className="dashboard-panel__heading"><div><h2>État des candidatures</h2></div></div>
           <div className="dashboard-breakdown">
             {STATUSES.map((status) => {
-              const key = status === 'En attente' ? 'pending' : status === 'Acceptée' ? 'accepted' : 'rejected'
+              const key = status === 'Acceptée' ? 'accepted' : 'rejected'
               const count = stats.statuses[key]
               const pct = applications.length ? Math.round((count / applications.length) * 100) : 0
               return (
