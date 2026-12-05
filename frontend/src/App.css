@@ -4,3 +4,13 @@
   flex-direction: column;
   min-height: 100svh;
 }
+
+.dashboard-layout--actor {
+  flex-direction: row;
+}
+
+@media (max-width: 760px) {
+  .dashboard-layout--actor {
+    flex-direction: column;
+  }
+}

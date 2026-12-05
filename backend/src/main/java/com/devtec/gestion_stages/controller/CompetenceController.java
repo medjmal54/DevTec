@@ -2,15 +2,19 @@ package com.devtec.gestion_stages.controller;
 
 import com.devtec.gestion_stages.dto.CompetenceRequest;
 import com.devtec.gestion_stages.dto.CompetenceResponse;
+import com.devtec.gestion_stages.dto.PaginationResponse;
 import com.devtec.gestion_stages.service.CompetenceService;
+import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
 @RestController
+@Validated
 @RequestMapping("/api/competences")
 public class CompetenceController {
 
@@ -32,7 +36,14 @@ public class CompetenceController {
         return ResponseEntity.ok(competences);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/page")
+    public ResponseEntity<PaginationResponse<CompetenceResponse>> findPage(
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "") String search) {
+        return ResponseEntity.ok(competenceService.findPage(page, search));
+    }
+
+    @GetMapping("/{id:\\d+}")
     public ResponseEntity<CompetenceResponse> findById(@PathVariable Long id) {
         Optional<CompetenceResponse> competence = competenceService.findById(id);
         return competence.map(ResponseEntity::ok)

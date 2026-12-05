@@ -55,4 +55,8 @@ public class Candidature {
     @OneToOne(mappedBy = "candidature",
               cascade = CascadeType.ALL)
     private ConventionStage conventionStage;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "candidat_compte_id")
+    private CandidatCompte candidatCompte;
 }

@@ -1,5 +1,9 @@
 package com.devtec.gestion_stages.dto;
 
+import jakarta.validation.constraints.NotBlank;
+
 public record TacheRequest(
-    String libelle
+    @NotBlank
+    String libelle,
+    Long parentTacheId
 ) {}

@@ -1,12 +1,20 @@
 ﻿import ApplicationPalette from '../../components/dashboard/ApplicationPalette.jsx'
 
-export default function CandidaturesSection({ applications, projects, selectedApplicationId, onSelect }) {
+export default function CandidaturesSection({
+  applications, projects, selectedApplicationId, onSelect, competences, niveauxEtudes,
+  editable,
+}) {
   return (
     <section className="dashboard-page">
-      <div className="dashboard-page__heading">
-        <div><h2>Candidatures</h2><p>{applications.length} candidature{applications.length > 1 ? 's' : ''} au total</p></div>
-      </div>
-      <ApplicationPalette applications={applications} onSelect={onSelect} projects={projects} selectedApplicationId={selectedApplicationId} />
+      <ApplicationPalette
+        applications={applications}
+        competences={competences}
+        editable={editable}
+        niveauxEtudes={niveauxEtudes}
+        onSelect={onSelect}
+        projects={projects}
+        selectedApplicationId={selectedApplicationId}
+      />
     </section>
   )
 }

@@ -2,15 +2,19 @@ package com.devtec.gestion_stages.controller;
 
 import com.devtec.gestion_stages.dto.NiveauEtudesRequest;
 import com.devtec.gestion_stages.dto.NiveauEtudesResponse;
+import com.devtec.gestion_stages.dto.PaginationResponse;
 import com.devtec.gestion_stages.service.NiveauEtudesService;
+import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
 @RestController
+@Validated
 @RequestMapping("/api/niveaux-etudes")
 public class NiveauEtudesController {
 
@@ -32,7 +36,14 @@ public class NiveauEtudesController {
         return ResponseEntity.ok(niveaux);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/page")
+    public ResponseEntity<PaginationResponse<NiveauEtudesResponse>> findPage(
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "") String search) {
+        return ResponseEntity.ok(niveauEtudesService.findPage(page, search));
+    }
+
+    @GetMapping("/{id:\\d+}")
     public ResponseEntity<NiveauEtudesResponse> findById(@PathVariable Long id) {
         Optional<NiveauEtudesResponse> niveau = niveauEtudesService.findById(id);
         return niveau.map(ResponseEntity::ok)

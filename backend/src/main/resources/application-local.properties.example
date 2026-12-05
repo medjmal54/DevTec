@@ -1,0 +1,8 @@
+﻿spring.application.name=gestion-stages
+
+# Local-only secrets/overrides (not committed)
+# app.jwt.secret=
+# app.brevo.enabled=true
+# app.brevo.from=
+# spring.mail.username=
+# spring.mail.password=

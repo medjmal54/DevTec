@@ -156,6 +156,10 @@ The application entry point is `GestionStagesApplication.java` (`@SpringBootAppl
 
 **Business rule — convention identifier.** `numero` follows `sequence-month-year`, with month `1` (January) or `6` (June); `03-6-2026` designates the third intern recruited in June 2026.
 
+Accepting a candidature automatically creates its convention, numbered from the project's recruitment period (January or June). Existing accepted candidatures without conventions are created when the RH convention list is loaded. Conventions cannot be created manually.
+
+Service RH can update generated conventions. The convention palette displays the candidate and project on the convention detail and supports printing it.
+
 ---
 
 ## Backend API
@@ -170,9 +174,14 @@ Base URL: `http://localhost:8080` (default Spring Boot port). All `/api/**` rout
 | `MentorController` `/api/mentors` | `POST /`, `GET /`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}` |
 | `NiveauEtudesController` `/api/niveaux-etudes` | `POST /`, `GET /`, `GET /{id}`, `GET /niveau/{niveau}`, `PUT /{id}`, `DELETE /{id}` |
 | `CompetenceController` `/api/competences` | `POST /`, `GET /`, `GET /{id}`, `GET /libelle/{libelle}`, `PUT /{id}`, `DELETE /{id}` |
-| `ProjetStageController` `/api/projets-stage` | `POST /`, `GET /`, `GET /{id}`, `GET /mentor/{mentorId}`, `PUT /{id}`, `DELETE /{id}` |
+| `ProjetStageController` `/api/projets-stage` | `POST /`, `GET /`, `GET /page?page=0&search=&period=all`, `GET /mentor/page?page=0&search=&period=all`, `GET /{id}`, `GET /mentor/{mentorId}`, `PUT /{id}`, `DELETE /{id}` |
 | `TacheController` `/api/taches` | `POST /projet/{projetStageId}`, `GET /projet/{projetStageId}`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}` |
-| `CandidatureController` `/api/candidatures` | `POST /`, `GET /`, `GET /statut/{statut}`, `GET /projet/{projetStageId}`, `GET /niveau/{niveauEtudesId}`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}`, `PATCH /{id}/accepter`, `PATCH /{id}/refuser` |
+| `CandidatureController` `/api/candidatures` | `POST /`, `GET /`, `GET /page?page=0&search=&statut=EnAttente`, `GET /mentor/page?page=0&search=&statut=EnAttente`, `GET /statut/{statut}`, `GET /projet/{projetStageId}`, `GET /niveau/{niveauEtudesId}`, `GET /{id}`, `DELETE /{id}`, `PATCH /{id}/accepter`, `PATCH /{id}/refuser` |
+| `ConventionStageController` `/api/conventions` | `GET /`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}`; conventions are generated when a candidature is accepted |
+
+The project and candidature palette endpoints return a `PaginationResponse` with five records per page (`content`, `totalElements`, `totalPages`, `number`, and `size`). Search and filters run in the database before pagination. Candidatures are sorted by descending weighted skill-match score; each response includes matched skills, weights, total matched weight, and a percentage score. Candidature records cannot be edited after submission.
+
+Acceptance/refusal is available only to Service RH. Decision endpoints update the status and send the candidate an email when Brevo SMTP is enabled and configured. Configure `BREVO_ENABLED=true`, `BREVO_SMTP_HOST`, `BREVO_SMTP_PORT`, `BREVO_SMTP_USERNAME`, `BREVO_SMTP_PASSWORD`, and `BREVO_FROM_EMAIL` as environment variables. Without valid SMTP settings, the decision is still saved and the API explicitly reports that the email was not sent.
 
 Example request bodies (record fields):
 
@@ -209,9 +218,11 @@ Example request bodies (record fields):
 `SecurityConfig` defines a stateless filter chain:
 
 - CORS enabled (default configuration), CSRF disabled, `SessionCreationPolicy.STATELESS`.
-- `/api/auth/**` is public; `/api/**` and all other routes require authentication.
+- Login and logout are public. The static Administrateur account manages Mentor and Agent RH accounts; Service RH manages mentors, conventions, and reference data.
+- Mentors can manage projects and tasks only for their own projects, and can view only their own applications. Reference lists and public project/application submission endpoints remain available as required.
 - `JwtAuthenticationFilter` runs before `UsernamePasswordAuthenticationFilter`.
 - A `BCryptPasswordEncoder` bean and an `AuthenticationManager` are registered.
+- The Administrateur is a static `ACTOR` role and is not stored in the class-diagram entities. Local defaults are `admin` / `admin`; override them with `ACTOR_LOGIN` and `ACTOR_PASSWORD` before exposing the app outside a local demo.
 
 ---
 
@@ -235,6 +246,8 @@ app.jwt.expiration-ms=86400000
 
 No datasource URL, credentials or JPA properties are committed. Provide them at runtime (environment variables, command-line arguments or a local profile) for the SQL Server instance, for example `spring.datasource.url`, `spring.datasource.username`, `spring.datasource.password` and `spring.jpa.hibernate.ddl-auto`. Replace the placeholder JWT secret before any real deployment.
 
+Database setup uses a single fresh-install script: `backend/sql/gestion_stages.sql`. It drops and recreates all tables (in dependency order) and seeds the reference data, so it is safe to rerun. For a clean install or a version upgrade, reset the `gestion_stages` database and execute this script; the schema matches the JPA entities validated at startup (`spring.jpa.hibernate.ddl-auto=validate`), so no separate migration files are needed.
+
 ---
 
 ## Tests
@@ -252,5 +265,4 @@ These points are useful starting places for future work on the backend:
 - Apply `@Valid` on controller request bodies, since `@NotBlank` constraints are currently declared but not triggered.
 - Add a global exception handler (`@RestControllerAdvice`) to translate `ResourceNotFoundException` / `BusinessException` into consistent HTTP responses.
 - Implement the automatic sorting rule (`Candidature.score` is transient and no ranking algorithm exists yet).
-- Expose convention number generation (sequence–month–year) and a `ConventionStage` API; the entity and repository exist but are not wired to a service/controller.
 - Move the JWT secret out of the committed properties file into environment configuration.

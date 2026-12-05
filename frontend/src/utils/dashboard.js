@@ -6,6 +6,26 @@ export async function fetchJson(path) {
   return response.json()
 }
 
+export async function requestJson(path, { method = 'GET', body } = {}) {
+  const response = await fetch(`${API_URL}${path}`, {
+    method,
+    credentials: 'include',
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  })
+  if (!response.ok) {
+    let message = `La requête a échoué (${response.status}).`
+    try {
+      const error = await response.json()
+      if (error.message) message = error.message
+    } catch {
+      // Keep the HTTP status message when the server does not return JSON.
+    }
+    throw new Error(message)
+  }
+  return response.status === 204 ? null : response.json()
+}
+
 export function normalizeProject(project) {
   return {
     ...project,
@@ -20,6 +40,11 @@ export function getApplicationStatus(application) {
   const status = String(application.statut || application.status || '').toLocaleLowerCase('fr')
   if (status.includes('accept')) return 'Acceptée'
   if (status.includes('refus')) return 'Refusée'
+  const rawScore = application.score
+  if (rawScore !== null && rawScore !== undefined && rawScore !== '') {
+    const score = Number(rawScore)
+    if (Number.isFinite(score)) return score >= 50 ? 'Acceptée' : 'Refusée'
+  }
   return 'En attente'
 }
 

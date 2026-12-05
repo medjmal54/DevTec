@@ -2,15 +2,19 @@ package com.devtec.gestion_stages.controller;
 
 import com.devtec.gestion_stages.dto.MentorRequest;
 import com.devtec.gestion_stages.dto.MentorResponse;
+import com.devtec.gestion_stages.dto.PaginationResponse;
 import com.devtec.gestion_stages.service.MentorService;
+import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
 
 @RestController
+@Validated
 @RequestMapping("/api/mentors")
 public class MentorController {
 
@@ -32,7 +36,14 @@ public class MentorController {
         return ResponseEntity.ok(mentors);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/page")
+    public ResponseEntity<PaginationResponse<MentorResponse>> findPage(
+            @RequestParam(defaultValue = "0") @Min(0) int page,
+            @RequestParam(defaultValue = "") String search) {
+        return ResponseEntity.ok(mentorService.findPage(page, search));
+    }
+
+    @GetMapping("/{id:\\d+}")
     public ResponseEntity<MentorResponse> findById(@PathVariable Long id) {
         Optional<MentorResponse> mentor = mentorService.findById(id);
         return mentor.map(ResponseEntity::ok)

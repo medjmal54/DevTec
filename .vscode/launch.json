@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "GestionStagesApplication",
+      "request": "launch",
+      "mainClass": "com.devtec.gestion_stages.GestionStagesApplication",
+      "projectName": "backend"
+    },
+    {
+      "type": "java",
+      "name": "Launch GestionStagesApplication (Windows Auth)",
+      "request": "launch",
+      "mainClass": "com.devtec.gestion_stages.GestionStagesApplication",
+      "projectName": "gestion-stages"
+    }
+  ]
+}

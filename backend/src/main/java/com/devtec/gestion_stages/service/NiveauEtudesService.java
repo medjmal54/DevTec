@@ -2,13 +2,16 @@ package com.devtec.gestion_stages.service;
 
 import com.devtec.gestion_stages.dto.NiveauEtudesRequest;
 import com.devtec.gestion_stages.dto.NiveauEtudesResponse;
+import com.devtec.gestion_stages.dto.PaginationResponse;
 import com.devtec.gestion_stages.entity.NiveauEtudes;
 import com.devtec.gestion_stages.exception.ResourceNotFoundException;
 import com.devtec.gestion_stages.repository.NiveauEtudesRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,11 +23,9 @@ import java.util.stream.Collectors;
 public class NiveauEtudesService {
 
     private final NiveauEtudesRepository niveauEtudesRepository;
-    private final ModelMapper modelMapper;
 
-    public NiveauEtudesService(NiveauEtudesRepository niveauEtudesRepository, ModelMapper modelMapper) {
+    public NiveauEtudesService(NiveauEtudesRepository niveauEtudesRepository) {
         this.niveauEtudesRepository = niveauEtudesRepository;
-        this.modelMapper = modelMapper;
     }
 
     public NiveauEtudesResponse createNiveauEtudes(NiveauEtudesRequest request) {
@@ -33,28 +34,41 @@ public class NiveauEtudesService {
         niveauEtudes.setNiveau(request.niveau());
         NiveauEtudes saved = niveauEtudesRepository.save(niveauEtudes);
         log.info("Niveau Etudes created with id: {}", saved.getId());
-        return modelMapper.map(saved, NiveauEtudesResponse.class);
+        return toResponse(saved);
     }
 
     @Transactional(readOnly = true)
     public List<NiveauEtudesResponse> findAll() {
         log.debug("Finding all Niveaux Etudes");
         return niveauEtudesRepository.findAll().stream()
-            .map(niveau -> modelMapper.map(niveau, NiveauEtudesResponse.class))
+            .map(this::toResponse)
             .collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
+    public PaginationResponse<NiveauEtudesResponse> findPage(int page, String search) {
+        Page<NiveauEtudes> niveaux = niveauEtudesRepository.findByNiveauContainingIgnoreCase(
+            search.trim(), PageRequest.of(page, 5, Sort.by(Sort.Direction.ASC, "id")));
+        return new PaginationResponse<>(
+            niveaux.getContent().stream().map(this::toResponse).toList(),
+            niveaux.getTotalElements(),
+            niveaux.getTotalPages(),
+            niveaux.getNumber(),
+            niveaux.getSize()
+        );
     }
 
     @Transactional(readOnly = true)
     public Optional<NiveauEtudesResponse> findById(Long id) {
         log.debug("Finding Niveau Etudes by id: {}", id);
-        return niveauEtudesRepository.findById(id).map(niveau -> modelMapper.map(niveau, NiveauEtudesResponse.class));
+        return niveauEtudesRepository.findById(id).map(this::toResponse);
     }
 
     @Transactional(readOnly = true)
     public Optional<NiveauEtudesResponse> findByNiveau(String niveau) {
         log.debug("Finding Niveau Etudes by niveau: {}", niveau);
         return niveauEtudesRepository.findByNiveau(niveau).stream().findFirst()
-            .map(niveauEtudes -> modelMapper.map(niveauEtudes, NiveauEtudesResponse.class));
+            .map(this::toResponse);
     }
 
     public NiveauEtudesResponse updateNiveauEtudes(Long id, NiveauEtudesRequest request) {
@@ -64,7 +78,11 @@ public class NiveauEtudesService {
         niveauEtudes.setNiveau(request.niveau());
         NiveauEtudes saved = niveauEtudesRepository.save(niveauEtudes);
         log.info("Niveau Etudes updated with id: {}", saved.getId());
-        return modelMapper.map(saved, NiveauEtudesResponse.class);
+        return toResponse(saved);
+    }
+
+    private NiveauEtudesResponse toResponse(NiveauEtudes niveauEtudes) {
+        return new NiveauEtudesResponse(niveauEtudes.getId(), niveauEtudes.getNiveau());
     }
 
     public void deleteNiveauEtudes(Long id) {
